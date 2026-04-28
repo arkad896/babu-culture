@@ -38,24 +38,17 @@ export default function MenuCard({ item, index }: MenuCardProps) {
         {/* Front Face */}
         <div 
           style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden" }}
-          className="absolute inset-0 flex flex-col border border-[#0F0F0F] bg-[#E8AF30] text-[#0F0F0F]"
+          className="absolute inset-0 flex flex-col justify-between p-8 border border-[#0F0F0F] bg-[#E8AF30] text-[#0F0F0F]"
         >
-          <div className="h-1/2 w-full border-b border-[#0F0F0F] overflow-hidden relative bg-[#0F0F0F]/10">
-            <div className="w-full h-full bg-[#1A1A1A] flex items-center justify-center">
-              <span className="font-sans text-xs tracking-widest uppercase opacity-50 text-[#F5F5F5]">Dish Preview</span>
-            </div>
+          <div>
+            <h3 className="font-serif text-xl sm:text-2xl mb-4">{item.name}</h3>
+            <p className="font-sans text-sm tracking-wide opacity-80 leading-relaxed">{item.desc}</p>
           </div>
-          <div className="p-6 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 className="font-serif text-xl sm:text-2xl mb-2">{item.name}</h3>
-              <p className="font-sans text-sm tracking-wide opacity-80">{item.desc}</p>
-            </div>
-            <span className="text-[10px] font-sans opacity-70 uppercase tracking-widest mt-2 flex items-center gap-1.5 text-[#991B1B] font-bold">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#991B1B] animate-pulse"></span>
-              <span className="md:hidden">Tap to view price</span>
-              <span className="hidden md:inline">Flip to view price</span>
-            </span>
-          </div>
+          <span className="text-[10px] font-sans opacity-70 uppercase tracking-widest flex items-center gap-1.5 text-[#991B1B] font-bold">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#991B1B] animate-pulse"></span>
+            <span className="md:hidden">Tap to view price</span>
+            <span className="hidden md:inline">Flip to view price</span>
+          </span>
         </div>
 
         {/* Back Face */}

@@ -1,6 +1,18 @@
 "use client";
+import { useState } from "react";
 
 export default function BookingForm() {
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [guests, setGuests] = useState("2");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const message = `Pranam! I would like to book a table for ${guests} guests on ${date} at ${time}.`;
+    const whatsappUrl = `https://wa.me/913324556789?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank");
+  };
+
   return (
     <section id="book" className="bg-[#1A1A1A] py-32 px-8 md:px-24 flex justify-center">
       <div className="w-full max-w-2xl">
@@ -8,11 +20,13 @@ export default function BookingForm() {
           Reserve Your Table
         </h2>
         
-        <form className="flex flex-col gap-8" onSubmit={(e) => e.preventDefault()}>
+        <form className="flex flex-col gap-8" onSubmit={handleSubmit}>
           <div className="flex flex-col gap-2">
             <label className="font-sans text-xs tracking-widest uppercase text-[#F5F5F5] opacity-50">Date</label>
             <input 
               type="date" 
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
               className="bg-transparent border border-[#0F0F0F] rounded-none p-4 font-sans text-lg text-[#F5F5F5] outline-none focus:border-[#991B1B] transition-colors"
               required
             />
@@ -23,6 +37,8 @@ export default function BookingForm() {
               <label className="font-sans text-xs tracking-widest uppercase text-[#F5F5F5] opacity-50">Time</label>
               <input 
                 type="time" 
+                value={time}
+                onChange={(e) => setTime(e.target.value)}
                 className="bg-transparent border border-[#0F0F0F] rounded-none p-4 font-sans text-lg text-[#F5F5F5] outline-none focus:border-[#991B1B] transition-colors"
                 required
               />
@@ -34,7 +50,8 @@ export default function BookingForm() {
                 type="number" 
                 min="1"
                 max="20"
-                placeholder="2"
+                value={guests}
+                onChange={(e) => setGuests(e.target.value)}
                 className="bg-transparent border border-[#0F0F0F] rounded-none p-4 font-sans text-lg text-[#F5F5F5] outline-none focus:border-[#991B1B] transition-colors"
                 required
               />
